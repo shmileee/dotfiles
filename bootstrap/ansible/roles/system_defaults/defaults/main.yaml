@@ -112,6 +112,8 @@ osx_alt_tab_defaults:
   - { name: "alt-tab | use the medium appearance", domain: com.lwouis.alt-tab-macos, key: appearanceSize, type: string, value: "1", state: present }
   - { name: "alt-tab | show windows from screen showing alt-tab", domain: com.lwouis.alt-tab-macos, key: screensToShow, type: string, value: 1, state: present }
   - { name: "alt-tab | show on the screen containing the pointer", domain: com.lwouis.alt-tab-macos, key: showOnScreen, type: string, value: "1", state: present }
+  - { name: "alt-tab | keep only the free shortcut", domain: com.lwouis.alt-tab-macos, key: shortcutCount, type: string, value: "1", state: present }
+  - { name: "alt-tab | don't mention Pro again", domain: com.lwouis.alt-tab-macos.license, key: proTransition.userOptedOut, type: bool, value: true, state: present }
 
 osx_rectangle_defaults:
   - { name: "rectangle | launch on login", domain: com.knollsoft.Rectangle, key: launchOnLogin, type: int, value: 1, state: present }
