@@ -1,19 +1,13 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/v0.65.0/schema/config.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/v0.66.3/schema/config.json
 os:
   # Preset replaces the manual edit template; auto-detects nvim-remote when
   # lazygit is launched from inside a Neovim terminal ($NVIM set).
   editPreset: nvim
 
 git:
-  # `sh -c` only caps the line length: delta never wraps in unified mode
-  # (dandavison/delta#1966), so lazygit soft-wraps instead and the continuation
-  # row starts at column 0 without delta's gutter, breaking the numbering.
-  # lazygit exports COLUMNS = main panel width; -12 covers the widest gutter
-  # (12 cols once line numbers reach 5 digits). Caveat: lazygit re-shows the
-  # cached diff after a resize, so overlong lines can spill once.
   diffRenderers:
     - name: delta
-      command: sh -c 'w=${COLUMNS:-80}; exec delta --dark --paging=never --line-numbers --max-line-length=$((w - 12)) --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"'
+      command: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
     - type: rawGit
       name: default
 
@@ -26,6 +20,10 @@ gui:
   # FiraCode Nerd Font is installed -> enable v3 icons.
   nerdFontsVersion: "3"
   filterMode: fuzzy
+  # delta can't wrap unified diffs (dandavison/delta#1966), and lazygit's own
+  # wrap drops delta's line-number gutter on the wrapped rows; read long lines
+  # by focusing the diff and scrolling with H/L.
+  wrapLinesInDiffView: false
 
   # Tokyo Night (moon) - matches the Neovim colorscheme.
   # Source: https://github.com/folke/tokyonight.nvim/blob/main/extras/lazygit/tokyonight_moon.yml
