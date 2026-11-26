@@ -1,5 +1,5 @@
-# LazyVim: dashboard, fzf-lua picker, treesitter highlighting, and the opencode
-# theme this palette is shared with. Sourced by demo.tape.
+# LazyVim: dashboard, fzf-lua picker and treesitter highlighting. Sourced by
+# demo.tape.
 
 # prefix } -> next-window (the 'editor' window)
 Ctrl+A
@@ -29,19 +29,6 @@ Sleep 3s
 
 Type "20j"
 Sleep 1200ms
-
-# The opencode theme: same six hex values as tmux, lazygit and k9s.
-Type " "
-Sleep 1000ms
-Type "ff"
-Sleep 1200ms
-Type "tokyonight-transparent"
-Sleep 1500ms
-Enter
-Sleep 3s
-
-Type "10j"
-Sleep 1500ms
 
 Escape
 Type ":qa!"

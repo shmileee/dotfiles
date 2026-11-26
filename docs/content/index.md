@@ -112,11 +112,6 @@ dotfiles with `--force`, and modifies macOS preferences.
     <strong>Find a keyboard shortcut</strong>
     <p>Look up bindings for macOS, Alacritty, fish, tmux, and Neovim.</p>
   </a>
-  <a href="/dotfiles/opencode/">
-    <span>03 · AI tooling</span>
-    <strong>Configure OpenCode + OmO</strong>
-    <p>Set up local secrets, corporate overlays, model routing, and contextual notifications.</p>
-  </a>
 </div>
 
 ## Design principles

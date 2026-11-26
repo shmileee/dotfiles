@@ -26,13 +26,6 @@ depends = ["ansible:prepare"]
 env = { ANSIBLE_CONFIG = "bootstrap/ansible/ansible.cfg", ANSIBLE_COLLECTIONS_PATH = "bootstrap/.ansible/collections" }
 run = "uv run --project bootstrap --locked --managed-python ansible-playbook --inventory '127.0.0.1,' --syntax-check bootstrap/ansible/main.yaml"
 
-# Kept out of the Ansible run on purpose: ~3 GB of model blobs that an
-# ephemeral CI runner would download and discard on every provisioning check.
-[tasks."voice:setup"]
-description = "Download the voice models and start the local transcription service"
-run = "bootstrap/voice-setup.sh"
-raw = true
-
 # Every suite that runs against this checkout alone. test:docker builds a
 # container image and test:provisioned reads the real $HOME, so both stay out
 # and remain opt-in.

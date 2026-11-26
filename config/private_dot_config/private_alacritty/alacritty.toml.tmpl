@@ -100,7 +100,7 @@ args = ["-lc", "exec {{ $tmux }} -u new-session -As {{ $session }}"]
 # These run as external processes with no tmux client, so an untargeted command
 # can hit the wrong session. Every command below names the session explicitly.
 bindings = [
-  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },  # CSI-u, so TUIs (opencode) can tell it from Enter
+  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },  # CSI-u, so TUIs can tell it from Enter
   { key = "Tab", mods = "Control", command = { program = "{{ $tmux }}", args = ["select-window", "-t", "{{ $session }}:+"] } },
   { key = "Tab", mods = "Shift|Control", command = { program = "{{ $tmux }}", args = ["select-window", "-t", "{{ $session }}:-"] } },
   { key = "F", mods = "Command", command = { program = "{{ $tmux }}", args = [ "copy-mode", "-t", "{{ $session }}", ";", "command-prompt", "-i", "-I", "#{pane_search_string}", "-p", "(search down)", "send -X search-forward-incremental \"%%%\"" ] } },

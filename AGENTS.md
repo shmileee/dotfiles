@@ -10,13 +10,11 @@ chezmoi source state lives under `config/` and maps to `$HOME`:
 ## Hard rules
 
 *   **Never edit deployed targets in `$HOME` directly** (e.g.
-    `~/.config/opencode/opencode.json`). Edit the source file in this repo, then
-    run `chezmoi apply`. Editing targets directly causes silent drift; check
+    `~/.config/tmux/tmux.conf`). Edit the source file in this repo, then run
+    `chezmoi apply`. Editing targets directly causes silent drift; check
     with `chezmoi diff` / `chezmoi status`.
-*   **Never commit secrets.** Secrets live outside this repo (e.g.
-    `~/.config/opencode/secrets/`, referenced via `{file:...}` interpolation).
-    Corp-specific config (`~/.config/opencode/opencode.corp.json`, loaded via
-    `OPENCODE_CONFIG` in fish) intentionally stays local and unmanaged.
+*   **Never commit secrets.** Secrets stay in local, unmanaged files outside
+    this repo.
 *   `*.tmpl` files are chezmoi templates — preserve template syntax when
     editing.
 

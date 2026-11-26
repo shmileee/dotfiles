@@ -204,7 +204,6 @@ chmod +x setup.sh
 | `./bootstrap/setup.sh` | Bootstrap a workstation or recover a valid incomplete persistent clone. |
 | `mise run reconcile` | Run normal ongoing reconciliation from a completed checkout. |
 | `mise run reconcile:check` | Preview supported changes after bootstrap. |
-| `mise run voice:setup` | Download the voice dictation models and start the local transcription service. Manual because it fetches ~3 GB. |
 
 </div>
 
@@ -238,7 +237,7 @@ Make changes in four places:
   <article>
     <span>Home-directory files</span>
     <a class="path-token" href="https://github.com/shmileee/dotfiles/tree/master/config" aria-label="Open the chezmoi source directory on GitHub"><code class="path-token">config/</code></a>
-    <p>fish, Git, tmux, Neovim, Alacritty, and OpenCode.</p>
+    <p>fish, Git, tmux, Neovim, and Alacritty.</p>
   </article>
   <article>
     <span>Tool versions</span>

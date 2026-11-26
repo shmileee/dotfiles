@@ -1,6 +1,6 @@
 ---
 title: "Keyboard shortcuts"
-description: Keyboard shortcuts configured for macOS, Alacritty, fish, tmux, Neovim, and OpenCode.
+description: Keyboard shortcuts configured for macOS, Alacritty, fish, tmux, and Neovim.
 order: 2
 editUrl: https://github.com/shmileee/dotfiles/edit/master/docs/content/shortcuts.md
 ---
@@ -20,7 +20,6 @@ editUrl: https://github.com/shmileee/dotfiles/edit/master/docs/content/shortcuts
     <button type="button" aria-pressed="false" data-shortcut-scope="fish">fish</button>
     <button type="button" aria-pressed="false" data-shortcut-scope="tmux">tmux</button>
     <button type="button" aria-pressed="false" data-shortcut-scope="neovim">Neovim</button>
-    <button type="button" aria-pressed="false" data-shortcut-scope="opencode">OpenCode</button>
   </div>
   <p class="shortcut-filter__status" aria-live="polite" data-shortcut-status></p>
 </div>
@@ -227,23 +226,6 @@ second of those keys is reused for commenting above.
 
 </section>
 
-<section class="shortcut-reference shortcut-filter-section" data-shortcut-section="opencode">
-
-## OpenCode
-
-These act inside the OpenCode TUI, so the tmux prefix is not involved.
-
-| Shortcut | Action |
-| --- | --- |
-| <span class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>R</kbd></span> | Record a voice prompt, transcribe it, and insert the cleaned text |
-
-<span class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>R</kbd></span> is
-OpenCode's factory binding for renaming a session. The managed `tui.json`
-disables that binding so the voice plugin can own the key; rename a session with
-the `/rename` command instead.
-
-</section>
-
 ## Source of truth
 
 *   macOS shortcuts:
@@ -258,5 +240,3 @@ the `/rename` command instead.
     [`keymaps.lua`](https://github.com/shmileee/dotfiles/blob/master/config/private_dot_config/nvim/lua/config/keymaps.lua)
     and
     [`custom.lua`](https://github.com/shmileee/dotfiles/blob/master/config/private_dot_config/nvim/lua/plugins/custom.lua)
-*   OpenCode keybinds and voice plugin:
-    [`tui.json`](https://github.com/shmileee/dotfiles/blob/master/config/private_dot_config/private_opencode/tui.json)

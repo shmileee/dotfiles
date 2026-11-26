@@ -21,7 +21,6 @@ bootstrap_linux_packages:
 
 brew:
   taps:
-    - anomalyco/tap
     - carlocab/personal
     - controlplaneio-fluxcd/tap
     - fluxcd/tap
@@ -67,8 +66,6 @@ brew:
       - jaq
       - lazygit
       - mise
-      # fully qualified: shadows homebrew/core/opencode
-      - anomalyco/tap/opencode
       - raine/workmux/workmux
       - yq
       - ripgrep
@@ -85,9 +82,6 @@ brew:
       - dockutil
       - switchaudio-osx
       - ffmpeg
-      - sox
-      - whisper-cpp
-      - ollama
       - gawk
       - gnu-sed
       - wget

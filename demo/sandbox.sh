@@ -253,7 +253,7 @@ seed_repo() {
   # Avoid leaving a per-repo watcher daemon behind for a directory we delete.
   git -C "$WORK_REPO" config core.fsmonitor false
 
-  mkdir -p "$WORK_REPO"/{tmux,lazygit,k9s/skins,opencode/themes,nvim/lua/plugins}
+  mkdir -p "$WORK_REPO"/{tmux,lazygit,k9s/skins,nvim/lua/plugins}
 
   cat > "$WORK_REPO/README.md" << 'EOF'
 # terminal
@@ -272,8 +272,6 @@ EOF
   cp "${SRC}/private_tmux/tmux.conf" "$WORK_REPO/tmux/tmux.conf"
   cp "${SRC}/lazygit/config.yml" "$WORK_REPO/lazygit/config.yml"
   cp "${SRC}/k9s/skins/tokyonight_moon.yaml" "$WORK_REPO/k9s/skins/tokyonight_moon.yaml"
-  cp "${SRC}/private_opencode/themes/tokyonight-transparent.json" \
-    "$WORK_REPO/opencode/themes/tokyonight-transparent.json"
 
   cat > "$WORK_REPO/nvim/lua/plugins/tokyonight.lua" << 'EOF'
 -- Single source of truth for the palette every other tool copies.
