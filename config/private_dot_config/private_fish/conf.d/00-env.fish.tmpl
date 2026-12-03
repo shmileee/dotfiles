@@ -31,6 +31,10 @@ set -gx NPM_CONFIG_ALLOWED_UNPOPULAR_PACKAGES mcp-server-linear
 # command fails with "multiple accounts found". Default to personal;
 # override per-command with `op --account <work-account-url>`.
 set -gx OP_ACCOUNT my.1password.com
+set -gx TF_PLUGIN_CACHE_DIR $HOME/.terraform.d/plugin-cache
+# Without this Terraform skips the cache for every stack that has no lock
+# file, and the stacks I work on keep their lock files out of git.
+set -gx TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE true
 
 {{- if and (eq .chezmoi.os "darwin") $brewPrefix }}
 set -gx DIRENV_BASH {{ $brewPrefix }}/bin/bash
