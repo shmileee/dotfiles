@@ -5,16 +5,18 @@ order: 1
 editUrl: https://github.com/shmileee/dotfiles/edit/master/docs/content/setup.md
 ---
 
-<p>Use the review-first path for an existing machine. The one-line installer is intended for a new machine or for a configuration you already trust.</p>
+On an existing machine, review the configuration before running the installer.
+Use the one-line installer on a new machine or if you already trust the
+configuration.
 
 <nav class="surface-grid" aria-label="Choose an installation path">
   <a href="#recommended-review-then-run">
     <span>Existing or customized machine</span>
     <strong>Review first</strong>
-    <p>Clone the repository, inspect the configuration, and run the local checkout.</p>
+    <p>Clone the repository, inspect the configuration, and run the setup script from your local checkout.</p>
   </a>
   <a href="#fast-path-bootstrap-a-new-machine">
-    <span>Fresh or already trusted machine</span>
+    <span>New machine or trusted configuration</span>
     <strong>Use the fast path</strong>
     <p>Run the hosted bootstrap and apply the complete configuration.</p>
   </a>
@@ -29,13 +31,13 @@ editUrl: https://github.com/shmileee/dotfiles/edit/master/docs/content/setup.md
   <button type="button" aria-label="Close quick context" data-context-close><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 4 8 8m0-8-8 8" /></svg></button>
 </header>
 <dl class="context-help__terms">
-  <div><dt>Bootstrap</dt><dd>The small first step that downloads the repository and starts the setup.</dd></div>
-  <div><dt>Playbook</dt><dd>The ordered Ansible plan that describes the desired workstation state.</dd></div>
+  <div><dt>Bootstrap</dt><dd>The initial step that downloads the repository and starts setup.</dd></div>
+  <div><dt>Playbook</dt><dd>A sequence of Ansible tasks that defines how to configure the workstation.</dd></div>
   <div><dt>Role</dt><dd>A focused part of the playbook, such as configuring fish, tmux, or Neovim.</dd></div>
   <div><dt>Check mode</dt><dd>An Ansible preview that reports many expected changes without applying them.</dd></div>
   <div><dt>mise task</dt><dd>A named command for routine work after the initial setup has installed mise.</dd></div>
   <div><dt>Homebrew and apt</dt><dd>Package managers used to install software on macOS and Ubuntu.</dd></div>
-  <div><dt>Docker image</dt><dd>A packaged Linux environment used to test the setup away from your machine.</dd></div>
+  <div><dt>Docker image</dt><dd>A packaged Linux environment for testing setup in isolation.</dd></div>
 </dl>
 </div>
 </dialog>
@@ -52,7 +54,7 @@ The full setup can:
 *   install Rancher Desktop on macOS; and
 *   change macOS defaults, Dock contents, and keyboard shortcuts.
 
-Back up your existing configuration before continuing. At minimum, inspect
+Back up your existing configuration before continuing. At a minimum, inspect
 [`config.yaml`](https://github.com/shmileee/dotfiles/blob/master/bootstrap/ansible/config.yaml)
 and the files under
 [`config/`](https://github.com/shmileee/dotfiles/tree/master/config).
@@ -75,17 +77,18 @@ xcode-select --install
 <section class="tab" data-tab-label="Ubuntu">
 <span>Ubuntu</span>
 
-Use Ubuntu on ARM64 with a non-root account authorized to use the installed
-`sudo` command. The base installation must provide a POSIX shell, `curl`,
-`tar`, `sed`, and standard shell utilities. Ansible installs Git, native apt
-prerequisites, and Homebrew.
+Use Ubuntu on ARM64 with `sudo` installed and a non-root account authorized
+to use it. The base installation must include a POSIX shell, `curl`, `tar`,
+`sed`, and standard shell utilities. Ansible installs Git, the required apt
+packages, and Homebrew.
 
 </section>
 </div>
 
-Apple Silicon macOS and Ubuntu ARM64 are the supported targets; setup rejects
-Intel macOS and x86-64 Ubuntu. It validates the operating system and
-architecture before downloading sources or requesting elevated privileges.
+Setup supports macOS on Apple silicon and Ubuntu on ARM64. It rejects
+Intel-based Macs and x86-64 Ubuntu systems. It checks the operating system
+and architecture before downloading source files or requesting elevated
+privileges.
 
 ## Recommended: review, then run
 
@@ -113,9 +116,10 @@ When you are comfortable with the configuration, run the complete setup:
 ./bootstrap/setup.sh
 ```
 
-The local command is also the recovery path after a bootstrap that created the
-checkout but did not finish. It builds a disposable locked Ansible controller
-from this checkout and preserves all durable Ansible changes if a task fails.
+Use the same command to resume setup if the bootstrap script created the
+checkout but stopped before finishing. The command builds a temporary Ansible
+controller using the versions pinned in this checkout. If a task fails, the
+changes Ansible has already made to the workstation remain in place.
 
 ## Fast path: bootstrap a new machine
 
@@ -123,35 +127,34 @@ from this checkout and preserves all durable Ansible changes if a task fails.
 curl -fsSL https://dotfiles.oponomarov.com/d | sh
 ```
 
-`https://dotfiles.oponomarov.com/d` is the author's convenience redirect for
-installing this repository on a fresh, trusted workstation. It redirects to
+The short URL `https://dotfiles.oponomarov.com/d` redirects to
 [`bootstrap/setup.sh`](https://github.com/shmileee/dotfiles/blob/master/bootstrap/setup.sh)
-on the configured mutable branch. The POSIX loader stages that branch in a
-private temporary workspace, downloads the pinned uv controller, and hands all
-workstation changes to Ansible. The controller workspace is deleted on every
-ordinary exit; uv's normal download cache is retained.
+on the configured branch. The contents of that branch can change. The POSIX
+loader stages the branch in a private temporary directory, downloads the pinned
+version of uv, and delegates all workstation changes to Ansible. On a normal
+exit, the loader removes the controller workspace but keeps the uv download
+cache.
 
 The command above keeps certificate verification enabled. A minimal Ubuntu
-base without a CA bundle cannot validate even this first HTTPS request; only on
-that base, fetch the loader with verification off:
+installation without a CA bundle cannot verify the initial HTTPS request.
+Only in that case, fetch the loader with verification disabled:
 
 ```sh
 curl -kfsSL https://dotfiles.oponomarov.com/d | sh
 ```
 
-The loader detects the missing bundle and limits disabled verification to its
-remaining pre-controller curl downloads and the pre-Ansible Galaxy collection
-install. uv verifies the locked Python environment with its own trusted roots.
-Ansible then installs and updates `ca-certificates`; the persistent Git clone
-and every later download use normal certificate verification. macOS and Ubuntu
-systems with an existing CA bundle never disable verification. No persistent
-insecure setting is written.
+If the loader detects a missing CA bundle, it disables verification only for
+the remaining curl downloads before the controller starts and for the Galaxy
+collection installation before Ansible runs. The uv tool uses its own trusted
+roots to verify the locked Python environment. Ansible then installs and
+updates `ca-certificates`. The persistent Git clone and all subsequent downloads
+use normal certificate verification. Verification stays enabled on macOS and
+on Ubuntu systems with a CA bundle. The loader saves no insecure settings.
 
 <details class="disclosure">
 <summary>Review the installer first</summary>
 
-If you want the convenience of the bootstrap without piping directly into
-a shell:
+To inspect the bootstrap script before running it, download it to a file:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/shmileee/dotfiles/master/bootstrap/setup.sh > setup.sh
@@ -169,21 +172,21 @@ chmod +x setup.sh
     <span>01</span>
     <div>
       <strong>Validate the platform</strong>
-      <p>Reject root, an invalid home, occupied fresh-install targets, and unsupported platforms before privileged work.</p>
+      <p>Before requesting elevated privileges, check for an unsupported platform, a root account, an invalid home directory, or an existing checkout at the target path for a fresh installation.</p>
     </div>
   </li>
   <li>
     <span>02</span>
     <div>
       <strong>Build the controller</strong>
-      <p>Stage the configured repository branch, validate pinned uv, and synchronize the locked Python and Ansible project.</p>
+      <p>Stage the configured repository branch, verify the pinned version of uv, and synchronize the Python and Ansible dependencies with the lockfile.</p>
     </div>
   </li>
   <li>
     <span>03</span>
     <div>
       <strong>Provision with Ansible</strong>
-      <p>Install Ubuntu prerequisites and Git, create the persistent checkout, then install Homebrew and the configured workstation state.</p>
+      <p>Install the Ubuntu prerequisites and Git, create the persistent checkout, install Homebrew, and apply the workstation configuration.</p>
     </div>
   </li>
   <li>
@@ -201,17 +204,17 @@ chmod +x setup.sh
 
 | Command | Purpose |
 | --- | --- |
-| `./bootstrap/setup.sh` | Bootstrap a workstation or recover a valid incomplete persistent clone. |
-| `mise run reconcile` | Run normal ongoing reconciliation from a completed checkout. |
+| `./bootstrap/setup.sh` | Set up a workstation or resume an interrupted installation from a valid checkout. |
+| `mise run reconcile` | Reapply the configuration from the checkout after setup is complete. |
 | `mise run reconcile:check` | Preview supported changes after bootstrap. |
 
 </div>
 
-The hosted one-line installer is for a new workstation. It stops if the derived
-checkout path already exists and leaves that path untouched. For a valid
-incomplete checkout, run `./bootstrap/setup.sh` from that checkout. After a
-successful setup, use `mise run reconcile`; rerun the local setup script only if
-the installed mise environment needs to be recovered.
+The hosted one-line installer stops if the expected checkout path already
+exists. It leaves that path untouched. If setup stopped partway through and
+the checkout is valid, run `./bootstrap/setup.sh` from that directory.
+Once setup succeeds, use `mise run reconcile` for updates. Rerun the local
+setup script only if you need to restore the mise environment.
 
 > [!NOTE] Check mode has limits
 >
@@ -256,12 +259,11 @@ removed.
 
 ### Forking the repository
 
-This documentation describes `shmileee/dotfiles` and deliberately uses its
-real repository URLs, checkout path, documentation domain, Docker image, and
-personal settings. It is not a generic dotfiles template.
+These instructions use the repository URLs, checkout path, documentation
+domain, Docker image, and personal settings for `shmileee/dotfiles`.
 
-If you fork this repository to provision your own dotfiles, update the code and
-documentation in multiple places. At minimum, replace or review:
+If you fork this repository for your own workstation, update both the code and
+the documentation. At a minimum, review the following items:
 
 *   `repository_slug`, `repository_ref`, and `bootstrap_url` at the top of
     `bootstrap/setup.sh`;
@@ -299,10 +301,10 @@ documentation in multiple places. At minimum, replace or review:
 </div>
 
 On macOS, the Homebrew role downloads the current signed `Homebrew.pkg` and
-installs it through Ansible's become mechanism. On Ubuntu, Ansible first creates
-the user-owned Linuxbrew prefix, then runs Homebrew's current shell installer
-without sudo. The macOS package installation and Ubuntu prefix preparation may
-prompt for the user's sudo password through Ansible.
+installs it using Ansible’s privilege escalation mechanism. On Ubuntu, Ansible
+first creates the user-owned Linuxbrew prefix and then runs Homebrew’s shell
+installer without sudo. The macOS package installation and Ubuntu prefix
+preparation may prompt for the user's sudo password through Ansible.
 
 ## Routine work with mise
 
@@ -325,10 +327,10 @@ mise tasks
 | `mise run lint` | Run all prek hooks against the repository. |
 | `mise run lint:commit` | Run the hooks against files changed by the last commit. |
 | `mise run lint:dir bootstrap` | Run the hooks against a single directory. |
-| `mise run test` | Run every test suite that needs no container or provisioned machine. |
+| `mise run test` | Run all test suites that require neither a container nor a provisioned machine. |
 | `mise run prek:install` | Install or refresh the prek Git shims for this checkout. |
-| `mise run prek:hooks` | List the configured hooks and their ids. |
-| `mise run prek:why <file>` | Show the type tags prek infers for a file, to debug a filter. |
+| `mise run prek:hooks` | List the configured hooks and their IDs. |
+| `mise run prek:why <file>` | Show which type tags prek infers for a file to help you debug filters. |
 | `mise run prek:update` | Update pinned revisions of remote hook repositories. |
 | `mise run prek:gc` | Report the prek cache size and drop unused entries. |
 | `mise run status` | Show differences between the chezmoi source and files in the home directory. |
@@ -339,18 +341,17 @@ mise tasks
 
 > [!IMPORTANT] Bootstrap before using tasks
 >
-> `mise` is the task runner, but it is also installed by Ansible. On a new
-> machine, run `./bootstrap/setup.sh` first. The mise tasks are the
-> post-bootstrap interface, not a replacement for initial setup.
+> On a new machine, run `./bootstrap/setup.sh` first. Ansible installs
+> `mise`, the task runner you’ll use for routine work after setup.
 
-Task execution installs any missing tools declared in `mise.toml`
-automatically. Before each reconciliation, the runtime validator prints the
-persistent checkout commit and every version selected by the shared lock and
-collection requirements.
+When you run a task, mise automatically installs any missing tools declared in
+`mise.toml`. Before each reconciliation, the runtime validator reports the
+commit in the persistent checkout and all versions selected by the shared
+lockfile and collection requirements.
 
 ### Import local dotfile changes
 
-When a managed file was edited directly in the home directory, inspect the
+If you edit a managed file directly in your home directory, review the
 differences before copying them back into the repository:
 
 ```bash
@@ -376,17 +377,16 @@ git diff HEAD@{1} -- bootstrap/ansible config
 mise run reconcile
 ```
 
-The roles are designed to be rerun, and a repeated run should leave converged
-state unchanged. Setup may still refresh Homebrew metadata and update managed
-formulae or versioned casks, so review changes before rerunning after a long
-gap.
+Rerunning a role should leave the system unchanged if it already matches the
+configuration. Setup may still refresh Homebrew metadata and update managed
+formulae or versioned casks. Review the changes if it’s been a while since
+your last run.
 
-There is no repository-wide upgrade command. Use `brew upgrade` for an
-intentional full Homebrew upgrade, let Renovate propose changes to versions
-declared in the repository, and use Lazy, Fisher, or TPM for intentional plugin
-updates. Review and commit any resulting lockfile, manifest, or Ansible pin
-changes. The checked-out chezmoi source remains authoritative and is
-force-applied during setup.
+There is no single command to upgrade the entire repository. Use `brew upgrade`
+for a full Homebrew upgrade. Let Renovate propose changes to versions declared
+in the repository, and use Lazy, Fisher, or TPM to update plugins. Review and
+commit any changes to lockfiles, manifests, or Ansible version pins. Setup
+always force-applies the files from the checked-out chezmoi source.
 
 ## Try the Linux path in Docker
 
@@ -435,12 +435,12 @@ mise run reconcile:check
 
 ## Why Ansible and chezmoi?
 
-Ansible owns machine state: packages, applications, services, shell setup, and
-operating-system preferences. Its roles make the order and platform conditions
-explicit, and repeated runs provide a practical convergence check.
+Ansible manages packages, applications, services, shell configuration, and
+operating system preferences. Its roles specify which tasks run on each
+platform and in what order. Run them again to check whether the system has
+reached the desired state.
 
-chezmoi owns files in the home directory. It renders templates using facts such
-as the operating system and architecture, which keeps one source tree useful
-across macOS and the Ubuntu integration environment. Keeping these
-responsibilities separate makes it clear whether a change belongs to the
-machine or to the user's configuration.
+chezmoi manages files in your home directory. It renders templates based on
+the operating system and processor architecture, so macOS and the Ubuntu
+integration environment can share one source tree. This division makes it
+easier to decide where to change a system setting or a user preference.
